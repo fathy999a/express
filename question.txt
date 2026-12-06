@@ -1,0 +1,17 @@
+/1) عندك السيرفر بيخدم مستخدمين كتير. مستخدم طلب بيانات، والسيرفر محتاج يقرأ ملف أو يستنى رد من الشبكة.
+//بدل ما Node.js يقف لحد ما العملية تخلص، بيقدر يكمل شغل تاني، ولما العملية تخلص ينفذ الـ Callback المرتبط بيها.
+//الـ Event Loop هو اللي بينظم تنفيذ الـ Callbacks الجاهزة، وفقًا لمراحل التنفيذ في Node.js.
+
+
+//2)Libuv مكتبة بتساعد Node.js ينفذ عمليات الـ I/O بكفاءة.
+
+
+//3)Node.js starts an asynchronous operation and continues executing other JavaScript code instead of waiting for the operation to finish. Depending on the operation, the work may be handled by the operating system or Libuv's Thread Pool. When the operation completes, its callback or Promise continuation is scheduled for execution through the appropriate event-loop mechanisms.
+
+//4)Call Stack: Keeps track of the JavaScript functions currently being executed.
+//Event Queue: Holds callbacks waiting to be processed. More precisely, Node.js has several queues and scheduling mechanisms, including task queues and the microtask queue.
+//Event Loop: Coordinates the execution of eligible callbacks and other event-loop phases when the Call Stack is available.
+
+//5)The Node.js Thread Pool is a group of worker threads provided by Libuv to execute certain operations outside the main JavaScript thread. Examples include many file system operations and some DNS operations. Its default size is 4 threads, and it can be configured using the UV_THREADPOOL_SIZE environment variable before the Thread Pool is initialized.
+
+//6)Blocking code prevents the current JavaScript thread from continuing until the operation finishes. Non-blocking code allows Node.js to continue executing other JavaScript code while an asynchronous operation is in progress. Blocking operations can reduce performance and delay other requests, while non-blocking operations improve concurrency.
